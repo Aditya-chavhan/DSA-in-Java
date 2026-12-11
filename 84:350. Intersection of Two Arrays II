@@ -1,0 +1,28 @@
+//Que Link:https://leetcode.com/problems/intersection-of-two-arrays-ii/description/
+
+class Solution {
+    public int[] intersect(int[] arr1, int[] arr2) {
+        ArrayList<Integer>al=new ArrayList<>();
+        HashMap<Integer,Integer>map=new HashMap<>();
+        for(int ele:arr1){
+            map.put(ele,map.getOrDefault(ele,0)+1);
+        }
+
+        for(int ele:arr2){
+            if(map.containsKey(ele) && map.get(ele)>0){
+                al.add(ele);
+                map.put(ele,map.get(ele)-1);
+            }
+        }
+
+        int n=al.size();
+        int[]ans=new int[n];
+
+        int i=0;
+        for(int ele:al){
+            ans[i++]=ele;
+        }
+
+        return ans;
+    }
+}
