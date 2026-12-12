@@ -11,6 +11,9 @@ class Solution {
                pq.remove();
            }
        }
+        if(pq.size()<2){
+            return -1; //if no second-largest "distinct" element return -1
+        }
        return pq.peek();
     }
 }
